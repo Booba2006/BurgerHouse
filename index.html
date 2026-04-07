@@ -107,6 +107,13 @@ nav{
   letter-spacing:1.5px;color:var(--cream);font-weight:600;
 }
 
+/* MENU TOGGLE FOR MOBILE */
+.menu-toggle { display: none; flex-direction: column; gap: 6px; cursor: pointer; z-index: 1001; }
+.menu-toggle span { width: 28px; height: 2px; background: var(--gold); transition: .3s; }
+.menu-toggle.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-toggle.open span:nth-child(2) { opacity: 0; }
+.menu-toggle.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
 /* PAGES */
 .page{display:none;min-height:100vh;}
 .page.active{display:block;}
@@ -527,13 +534,30 @@ footer{
 .fade-delay-3{animation-delay:.35s;}
 
 @media(max-width:900px){
-  nav{padding:16px 24px;}
-  .hero-content{padding:0 32px;}
+  nav{padding:12px 20px;}
+  .logo-text-wrap, .nav-ig-btn{display:none;}
+  .menu-toggle{display:flex;}
+  .nav-links{
+    position:absolute; top:100%; left:0; width:100%;
+    background:rgba(26,10,0,0.98); backdrop-filter:blur(10px);
+    flex-direction:column; padding:0; gap:0;
+    max-height:0; overflow:hidden; transition:max-height .3s;
+    border-bottom:1px solid rgba(200,146,42,0);
+  }
+  .nav-links.open{max-height:260px; border-bottom:1px solid rgba(200,146,42,.2);}
+  .nav-links li{text-align:center;}
+  .nav-links a{display:block; padding:20px; font-size:14px;}
+
+  .hero-content{padding:0 24px;}
   .features,.menu-section,.story-section,.footer-grid{
     grid-template-columns:1fr;padding:60px 24px;
   }
   .story-grid,.values-grid{grid-template-columns:1fr;}
-  #hero-img-wrap{width:100%;opacity:.4;}
+  #hero-img-wrap{
+    width:300px; height:300px;
+    right:-40px; top:50px;
+    opacity:.15;
+  }
   .page-hero{padding:60px 24px;}
 }
 
@@ -677,10 +701,13 @@ footer{
       <span class="logo-bot">HOUSE · TBILISI</span>
     </div>
   </div>
-  <ul class="nav-links">
-    <li><a href="#" class="active" id="nav-home" onclick="showPage('home');return false;">HOME</a></li>
-    <li><a href="#" id="nav-menu" onclick="showPage('menu');return false;">MENU</a></li>
-    <li><a href="#" id="nav-story" onclick="showPage('story');return false;">OUR STORY</a></li>
+  <div class="menu-toggle" onclick="this.classList.toggle('open'); document.getElementById('nav-links').classList.toggle('open');">
+    <span></span><span></span><span></span>
+  </div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#" class="active" id="nav-home" onclick="showPage('home'); document.querySelector('.menu-toggle').classList.remove('open'); document.getElementById('nav-links').classList.remove('open'); return false;">HOME</a></li>
+    <li><a href="#" id="nav-menu" onclick="showPage('menu'); document.querySelector('.menu-toggle').classList.remove('open'); document.getElementById('nav-links').classList.remove('open'); return false;">MENU</a></li>
+    <li><a href="#" id="nav-story" onclick="showPage('story'); document.querySelector('.menu-toggle').classList.remove('open'); document.getElementById('nav-links').classList.remove('open'); return false;">OUR STORY</a></li>
   </ul>
   <a class="nav-ig-btn" href="https://www.instagram.com/burgerhousetbilisi/" target="_blank" rel="noopener" title="Instagram @burgerhousetbilisi">
     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
@@ -706,7 +733,7 @@ footer{
 <div id="page-home" class="page active">
   <section id="hero">
     <div id="hero-img-wrap">
-      <img id="hero-img" src="burgit.jpg" alt="Burger">
+      <img id="hero-img" src="images%20and%20videos/burgit.jpg" alt="" onerror="this.style.display='none'">
     </div>
     <div class="hero-content">
       <p class="hero-label fade-in">✦ თბილისი, საქართველო · EST. 2018 ✦</p>
