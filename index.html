@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burger House Tbilisi | ბურგერ ჯაუსი</title>
+<meta name="description" content="ბურგერ ჯაუსი — თბილისის ლუქსური ბურგერების სახლი. გემრიელი ბურგერები პრემიალური ინგრედიენტებით.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --dark:#1a0a00;
+  --brown:#8b4513;
+  --gold:#c8922a;
+  --gold2:#e8b84b;
+  --cream:#f5e6c8;
+  --text:#d4b896;
+}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--dark);
+  color:var(--text);
+  font-family:'Cormorant Garamond',serif;
+  overflow-x:hidden;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--dark);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  padding:18px 60px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(26,10,0,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(200,146,42,0.2);
+  transition:all .3s;
+}
+.logo-wrap{display:flex;align-items:center;gap:14px;cursor:pointer;}
+.logo-icon{
+  width:52px;height:52px;
+  position:relative;display:flex;align-items:center;justify-content:center;
+}
+.logo-burger-svg{width:52px;height:52px;}
+.logo-text-wrap{display:flex;flex-direction:column;line-height:1;}
+.logo-top{
+  font-family:'Cinzel',serif;
+  font-size:19px;font-weight:700;
+  color:var(--gold);letter-spacing:3px;
+}
+.logo-bot{
+  font-family:'Cinzel',serif;
+  font-size:11px;font-weight:400;
+  color:var(--cream);letter-spacing:6px;
+  opacity:.7;margin-top:2px;
+}
+.nav-links{display:flex;gap:42px;list-style:none;}
+.nav-links a{
+  font-family:'Cinzel',serif;
+  font-size:12px;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--cream);text-decoration:none;
+  transition:.3s;position:relative;padding-bottom:4px;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;width:0;height:1px;
+  background:var(--gold);transition:.3s;
+}
+.nav-links a:hover{color:var(--gold);}
+.nav-links a:hover::after{width:100%;}
+.nav-links a.active{color:var(--gold);}
+.nav-links a.active::after{width:100%;}
+.nav-ig-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 16px;
+  background:rgba(200,146,42,.08);
+  border:1px solid transparent;
+  border-radius:2px;
+  text-decoration:none;
+  position:relative;overflow:hidden;
+  transition:.3s;
+  background-clip:padding-box;
+}
+.nav-ig-btn::before{
+  content:'';position:absolute;inset:-1px;z-index:-1;border-radius:3px;
+  background:linear-gradient(135deg,#ffd87a,#e8522a,#c8369a,#6c4dd6,#ffd87a);
+  background-size:300% 300%;
+  animation:igGrad 4s ease infinite;
+}
+.nav-ig-btn::after{
+  content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);
+  transition:.6s;
+}
+.nav-ig-btn:hover::after{left:140%;}
+.nav-ig-btn:hover{
+  background:rgba(200,146,42,.15);
+  box-shadow:0 0 18px rgba(200,100,42,.3);
+  transform:translateY(-1px);
+}
+.nav-ig-btn span{
+  font-family:'Cinzel',serif;font-size:10px;
+  letter-spacing:1.5px;color:var(--cream);font-weight:600;
+}
+
+/* PAGES */
+.page{display:none;min-height:100vh;}
+.page.active{display:block;}
+
+/* ===== HOME PAGE ===== */
+#hero{
+  width:100%;height:100vh;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;
+  background:radial-gradient(ellipse at center, #2d1200 0%, #1a0a00 60%, #0d0500 100%);
+}
+#hero-img-wrap {
+  position:absolute; right:8%; top:15%;
+  width: 35vw; height: 35vw; max-width: 500px; max-height: 500px; min-width: 300px; min-height: 300px;
+  display:flex;align-items:center;justify-content:center;
+  pointer-events:none;
+  background: radial-gradient(circle at center, #f5e6c8 0%, #d4891a 60%, #8b4513 100%);
+  border-radius: 50%;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6), inset 0 -10px 40px rgba(26,10,0,0.5);
+  overflow: hidden;
+  z-index: 5;
+}
+#hero-img {
+  width: 125%; height: auto; max-width: none;
+  mix-blend-mode: multiply; /* Blends white background seamlessly into the brown circle! */
+  opacity: 0;
+  transform: scale(0.6) translateY(50px) rotate(-10deg);
+  animation: burgerEnter 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes burgerEnter {
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0px) rotate(0deg);
+  }
+}
+.hero-content{
+  position:relative;z-index:2;
+  padding:0 80px;
+  max-width:580px;
+}
+.hero-label{
+  font-family:'Cinzel',serif;
+  font-size:11px;letter-spacing:5px;color:var(--gold);
+  margin-bottom:20px;opacity:.85;
+}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(52px,6vw,88px);
+  font-weight:900;line-height:1.05;
+  color:var(--cream);
+  margin-bottom:12px;
+}
+.hero-title span{color:var(--gold);}
+.hero-subtitle{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-style:italic;font-weight:300;
+  color:var(--text);margin-bottom:40px;line-height:1.6;
+}
+.btn-gold{
+  display:inline-block;
+  padding:16px 44px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--dark);font-family:'Cinzel',serif;
+  font-size:12px;letter-spacing:3px;font-weight:700;
+  text-decoration:none;border:none;cursor:pointer;
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+  transition:.3s;position:relative;overflow:hidden;
+}
+.btn-gold::before{
+  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);
+  transition:.5s;
+}
+.btn-gold:hover::before{left:100%;}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(200,146,42,.4);}
+.hero-scroll{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:var(--gold);opacity:.6;
+}
+.scroll-line{width:1px;height:50px;background:linear-gradient(var(--gold),transparent);animation:scrollAnim 2s infinite;}
+@keyframes scrollAnim{0%{opacity:0;transform:scaleY(0);transform-origin:top}50%{opacity:1}100%{opacity:0;transform:scaleY(1);transform-origin:bottom}}
+
+/* FEATURES */
+.features{
+  padding:100px 80px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:40px;
+  background:linear-gradient(180deg,#0d0500 0%,#1a0a00 100%);
+}
+.feature-card{
+  padding:50px 40px;
+  border:1px solid rgba(200,146,42,.15);
+  background:rgba(139,69,19,.06);
+  text-align:center;
+  transition:.4s;
+  position:relative;overflow:hidden;
+}
+.feature-card::before{
+  content:'';position:absolute;top:0;left:0;width:100%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform:scaleX(0);transition:.4s;
+}
+.feature-card:hover::before{transform:scaleX(1);}
+.feature-card:hover{
+  background:rgba(139,69,19,.15);
+  transform:translateY(-6px);
+  border-color:rgba(200,146,42,.35);
+}
+.feature-icon{font-size:48px;margin-bottom:20px;display:block;}
+.feature-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:22px;color:var(--cream);margin-bottom:12px;
+}
+.feature-card p{font-size:16px;line-height:1.7;opacity:.75;}
+
+/* TESTIMONIAL */
+.testimonial-section{
+  padding:80px;text-align:center;
+  background:#0d0500;
+  border-top:1px solid rgba(200,146,42,.1);
+  border-bottom:1px solid rgba(200,146,42,.1);
+}
+.testimonial-section blockquote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:32px;font-style:italic;font-weight:300;
+  color:var(--cream);max-width:800px;margin:0 auto 24px;line-height:1.5;
+}
+.testimonial-section cite{
+  font-family:'Cinzel',serif;font-size:12px;
+  letter-spacing:3px;color:var(--gold);
+}
+
+/* ===== MENU PAGE ===== */
+.page-hero{
+  height:340px;
+  background:linear-gradient(135deg,#0d0500,#2d1200,#1a0a00);
+  display:flex;align-items:flex-end;
+  padding:60px 80px;
+  position:relative;overflow:hidden;
+}
+.page-hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 50%,rgba(200,146,42,.12),transparent 60%);
+}
+.page-hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(48px,6vw,80px);font-weight:900;
+  color:var(--cream);position:relative;z-index:1;
+}
+.page-hero-title span{color:var(--gold);}
+
+.menu-section{
+  padding:80px;
+  background:linear-gradient(180deg,#1a0a00,#0d0500);
+}
+.menu-category{margin-bottom:70px;}
+.menu-cat-title{
+  font-family:'Cinzel',serif;
+  font-size:11px;letter-spacing:6px;
+  color:var(--gold);margin-bottom:8px;
+  text-transform:uppercase;
+}
+.menu-cat-heading{
+  font-family:'Playfair Display',serif;
+  font-size:40px;font-weight:700;color:var(--cream);
+  margin-bottom:40px;padding-bottom:20px;
+  border-bottom:1px solid rgba(200,146,42,.2);
+}
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:28px;
+  perspective:1200px;
+}
+.menu-card{
+  background:rgba(139,69,19,.08);
+  border:1px solid rgba(200,146,42,.18);
+  padding:30px;
+  cursor:pointer;
+  transition:transform .4s,box-shadow .4s,border-color .4s;
+  transform-style:preserve-3d;
+  position:relative;overflow:hidden;
+}
+.menu-card::after{
+  content:'';position:absolute;
+  top:0;left:0;right:0;bottom:0;
+  background:linear-gradient(135deg,rgba(200,146,42,.05),transparent);
+  opacity:0;transition:.4s;
+}
+.menu-card:hover::after{opacity:1;}
+.menu-card:hover{
+  border-color:rgba(200,146,42,.5);
+  box-shadow:0 20px 60px rgba(200,146,42,.15),0 0 0 1px rgba(200,146,42,.1);
+}
+.card-emoji{font-size:36px;margin-bottom:14px;display:block;}
+.card-name{
+  font-family:'Playfair Display',serif;
+  font-size:20px;font-weight:600;color:var(--cream);
+  margin-bottom:8px;line-height:1.3;
+}
+.card-desc{
+  font-size:14px;line-height:1.6;
+  color:var(--text);opacity:.8;margin-bottom:18px;
+}
+.card-price{
+  font-family:'Cinzel',serif;
+  font-size:18px;font-weight:700;color:var(--gold);
+  display:flex;align-items:center;gap:4px;
+}
+.card-price::before{content:'₾';}
+
+/* DRINKS */
+.drinks-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:20px;
+}
+.drink-card{
+  background:rgba(139,69,19,.05);
+  border:1px solid rgba(200,146,42,.15);
+  padding:24px 20px;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:.3s;cursor:pointer;
+}
+.drink-card:hover{
+  border-color:rgba(200,146,42,.4);
+  background:rgba(139,69,19,.15);
+  transform:translateY(-3px);
+}
+.drink-name{font-family:'Playfair Display',serif;font-size:17px;color:var(--cream);}
+.drink-price{font-family:'Cinzel',serif;font-size:14px;color:var(--gold);}
+
+/* ===== OUR STORY ===== */
+.story-section{
+  padding:100px 80px;
+  background:linear-gradient(180deg,#0d0500,#1a0a00);
+}
+.story-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;
+  align-items:center;margin-bottom:100px;
+}
+.story-grid.reverse{direction:rtl;}
+.story-grid.reverse>*{direction:ltr;}
+.story-label{
+  font-family:'Cinzel',serif;font-size:10px;
+  letter-spacing:5px;color:var(--gold);
+  margin-bottom:16px;
+}
+.story-heading{
+  font-family:'Playfair Display',serif;
+  font-size:48px;font-weight:900;color:var(--cream);
+  margin-bottom:24px;line-height:1.1;
+}
+.story-heading span{color:var(--gold);}
+.story-text{
+  font-size:18px;line-height:1.9;
+  color:var(--text);margin-bottom:20px;
+}
+.story-visual{
+  height:450px;border:1px solid rgba(200,146,42,.2);
+  background:rgba(139,69,19,.08);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;font-size:120px;
+}
+.story-visual::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,rgba(200,146,42,.08),transparent 70%);
+}
+.story-visual-inner{
+  position:relative;z-index:1;
+  text-align:center;
+}
+.story-visual-inner p{
+  font-family:'Cinzel',serif;font-size:12px;
+  letter-spacing:3px;color:var(--gold);margin-top:12px;opacity:.7;
+}
+
+.values-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:30px;
+  margin-top:80px;
+}
+.value-item{
+  padding:40px 30px;
+  border:1px solid rgba(200,146,42,.12);
+  text-align:center;
+  background:rgba(139,69,19,.05);
+  transition:.3s;
+}
+.value-item:hover{
+  border-color:rgba(200,146,42,.3);
+  transform:translateY(-4px);
+}
+.value-num{
+  font-family:'Playfair Display',serif;
+  font-size:64px;font-weight:900;
+  color:rgba(200,146,42,.15);line-height:1;
+  margin-bottom:16px;
+}
+.value-title{
+  font-family:'Cinzel',serif;font-size:13px;
+  letter-spacing:3px;color:var(--gold);margin-bottom:12px;
+}
+.value-text{font-size:16px;line-height:1.7;opacity:.75;}
+
+/* INSTAGRAM HIGHLIGHT */
+.social-btn-ig{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:12px 22px;
+  background:linear-gradient(135deg,rgba(200,146,42,.12),rgba(139,69,19,.15));
+  border:1px solid transparent;
+  border-radius:2px;
+  text-decoration:none;cursor:pointer;
+  position:relative;overflow:hidden;
+  transition:.35s;
+  background-clip:padding-box;
+}
+.social-btn-ig::before{
+  content:'';position:absolute;inset:-1px;z-index:-1;border-radius:3px;
+  background:linear-gradient(135deg,var(--gold),#e8b84b,var(--brown),var(--gold));
+  background-size:300% 300%;
+  animation:igGrad 3s ease infinite;
+}
+@keyframes igGrad{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.social-btn-ig::after{
+  content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);
+  transition:.6s;
+}
+.social-btn-ig:hover::after{left:140%;}
+.social-btn-ig:hover{
+  background:linear-gradient(135deg,rgba(200,146,42,.2),rgba(139,69,19,.25));
+  box-shadow:0 0 20px rgba(200,146,42,.35),0 0 40px rgba(200,146,42,.12);
+  transform:translateY(-2px);
+}
+.ig-icon{font-size:20px;filter:drop-shadow(0 0 6px rgba(200,146,42,.8));}
+.ig-label{
+  font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;
+  color:var(--gold);font-weight:600;
+  text-shadow:0 0 12px rgba(200,146,42,.5);
+}
+
+/* FOOTER */
+footer{
+  background:#0a0400;
+  border-top:1px solid rgba(200,146,42,.2);
+  padding:70px 80px 40px;
+}
+.footer-grid{
+  display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;
+  gap:60px;margin-bottom:60px;
+}
+.footer-logo-text{
+  font-family:'Playfair Display',serif;
+  font-size:28px;font-weight:900;color:var(--cream);
+  margin-bottom:14px;
+}
+.footer-logo-text span{color:var(--gold);}
+.footer-desc{font-size:15px;line-height:1.8;opacity:.65;margin-bottom:20px;}
+.footer-social{display:flex;gap:14px;}
+.social-btn{
+  width:38px;height:38px;
+  border:1px solid rgba(200,146,42,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;cursor:pointer;transition:.3s;
+}
+.social-btn:hover{border-color:var(--gold);background:rgba(200,146,42,.1);}
+.footer-col h4{
+  font-family:'Cinzel',serif;font-size:11px;
+  letter-spacing:4px;color:var(--gold);
+  margin-bottom:24px;
+}
+.footer-col ul{list-style:none;}
+.footer-col ul li{
+  font-size:15px;color:var(--text);
+  margin-bottom:12px;opacity:.75;
+  transition:.2s;cursor:pointer;
+}
+.footer-col ul li:hover{opacity:1;color:var(--cream);padding-left:6px;}
+.hours-item{
+  display:flex;justify-content:space-between;
+  font-size:14px;color:var(--text);
+  margin-bottom:10px;opacity:.75;
+  border-bottom:1px solid rgba(200,146,42,.08);
+  padding-bottom:10px;
+}
+.hours-item span:last-child{color:var(--gold);}
+.footer-bottom{
+  border-top:1px solid rgba(200,146,42,.1);
+  padding-top:30px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-copy{font-size:13px;opacity:.45;}
+.footer-tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:16px;font-style:italic;color:var(--gold);opacity:.6;
+}
+
+/* GOLD DIVIDER */
+.gold-divider{
+  width:60px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:20px auto;
+}
+
+/* ANIMATIONS */
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(40px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.fade-in{animation:fadeInUp .8s ease forwards;}
+.fade-delay-1{animation-delay:.1s;}
+.fade-delay-2{animation-delay:.2s;}
+.fade-delay-3{animation-delay:.35s;}
+
+@media(max-width:900px){
+  nav{padding:16px 24px;}
+  .hero-content{padding:0 32px;}
+  .features,.menu-section,.story-section,.footer-grid{
+    grid-template-columns:1fr;padding:60px 24px;
+  }
+  .story-grid,.values-grid{grid-template-columns:1fr;}
+  #hero-img-wrap{width:100%;opacity:.4;}
+  .page-hero{padding:60px 24px;}
+}
+
+/* STICKER ICONS */
+.sticker-large {
+  width: 64px;
+  height: 64px;
+  filter: url(#sticker-effect);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: block;
+  margin: 0 auto 20px;
+}
+.feature-card:hover .sticker-large {
+  transform: scale(1.15) rotate(6deg) translateY(-4px);
+}
+</style>
+</head>
+<body>
+<!-- SPRITE SVG -->
+<svg style="position: absolute; width: 0; height: 0; overflow: hidden;" aria-hidden="true">
+  <defs>
+    <filter id="sticker-effect" x="-50%" y="-50%" width="200%" height="200%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="DILATED" />
+      <feFlood flood-color="#ffffff" result="WHITE" />
+      <feComposite in="WHITE" in2="DILATED" operator="in" result="WHITE_BORDER" />
+      
+      <feMorphology in="WHITE_BORDER" operator="dilate" radius="1.5" result="DILATED_OUTLINE" />
+      <feFlood flood-color="#4a3018" result="DARK" />
+      <feComposite in="DARK" in2="DILATED_OUTLINE" operator="in" result="DARK_OUTLINE" />
+      
+      <feMerge result="FULL_BORDER">
+        <feMergeNode in="DARK_OUTLINE" />
+        <feMergeNode in="WHITE_BORDER" />
+      </feMerge>
+
+      <feDropShadow in="FULL_BORDER" dx="0" dy="6" stdDeviation="4" flood-color="rgba(0,0,0,0.6)" result="SHADOW" />
+
+      <feMerge>
+        <feMergeNode in="SHADOW" />
+        <feMergeNode in="FULL_BORDER" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <linearGradient id="g-meat-front" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F25C5C"/><stop offset="100%" stop-color="#A61B1B"/></linearGradient>
+    <linearGradient id="g-meat-back" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#801515"/><stop offset="100%" stop-color="#4D0B0B"/></linearGradient>
+    <linearGradient id="g-bone" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#D7C9A4"/></linearGradient>
+    <linearGradient id="g-fat" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFEBEB"/><stop offset="100%" stop-color="#FFB3B3"/></linearGradient>
+    <linearGradient id="g-skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFD4B0"/><stop offset="100%" stop-color="#D99B58"/></linearGradient>
+    <linearGradient id="g-hat" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFF"/><stop offset="100%" stop-color="#E0E0E0"/></linearGradient>
+    <linearGradient id="g-shirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F8F8F8"/><stop offset="100%" stop-color="#C0C0C0"/></linearGradient>
+    <linearGradient id="g-star-front" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#FFF2AA"/><stop offset="40%" stop-color="#FFCA18"/><stop offset="80%" stop-color="#F29800"/><stop offset="100%" stop-color="#D97500"/></linearGradient>
+    <linearGradient id="g-star-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C25A00"/><stop offset="100%" stop-color="#6B3000"/></linearGradient>
+  </defs>
+
+  <symbol id="icon-meat" viewBox="0 0 64 64">
+    <path fill="url(#g-meat-back)" d="M 18 20 C -2 15, -2 45, 25 55 C 45 62, 60 50, 58 35 C 56 15, 38 25, 18 20 Z" transform="translate(0, 5)"/>
+    <path fill="url(#g-meat-front)" d="M 18 20 C -2 15, -2 45, 25 55 C 45 62, 60 50, 58 35 C 56 15, 38 25, 18 20 Z"/>
+    <path fill="none" stroke="url(#g-fat)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M 18 20 C -2 15, -2 45, 25 55 C 45 62, 60 50, 58 35 C 56 15, 38 25, 18 20 Z" transform="scale(0.85) translate(8, 6)"/>
+    <path fill="none" stroke="#FFCECE" stroke-width="2.5" stroke-linecap="round" d="M 22 36 Q 30 30 40 42"/>
+    <path fill="none" stroke="#FFCECE" stroke-width="2" stroke-linecap="round" d="M 28 46 Q 38 46 48 34"/>
+    <path fill="url(#g-bone)" d="M 15 22 C 22 18, 30 22, 28 32 C 25 28, 18 30, 15 22 Z"/>
+    <path fill="#E6D3A8" d="M 15 22 C 22 18, 30 22, 28 32 C 25 28, 18 30, 15 22 Z" transform="scale(0.7) translate(8, 8)"/> 
+    <path fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2.5" stroke-linecap="round" d="M 14 26 C 2 24, 6 36, 12 42"/>
+    <path fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2.5" stroke-linecap="round" d="M 40 50 C 48 48, 52 42, 52 38"/>
+  </symbol>
+
+  <symbol id="icon-cook" viewBox="0 0 64 64">
+    <path fill="#999" d="M 12 60 Q 32 40 52 60 Z" transform="translate(0, 4)"/>
+    <path fill="url(#g-shirt)" d="M 12 60 Q 32 40 52 60 Z"/>
+    <path fill="none" stroke="#A0A0A0" stroke-width="2" stroke-linecap="round" d="M 28 50 L 32 55 L 36 50"/>
+    <rect fill="#B87A38" x="22" y="26" width="20" height="20" rx="10" transform="translate(0, 4)"/>
+    <rect fill="url(#g-skin)" x="22" y="26" width="20" height="20" rx="10"/>
+    <circle fill="url(#g-skin)" cx="21" cy="36" r="3"/>
+    <circle fill="url(#g-skin)" cx="43" cy="36" r="3"/>
+    <circle fill="#FCA5A5" opacity="0.6" cx="25.5" cy="39" r="2"/>
+    <circle fill="#FCA5A5" opacity="0.6" cx="38.5" cy="39" r="2"/>
+    <path fill="#4A3018" d="M 25 41 Q 32 34 39 41 Q 32 44 25 41 Z"/>
+    <circle fill="#3A200B" cx="28" cy="33" r="2"/>
+    <circle fill="#3A200B" cx="36" cy="33" r="2"/>
+    <circle fill="#FFF" cx="27.5" cy="32.5" r="0.8"/>
+    <circle fill="#FFF" cx="35.5" cy="32.5" r="0.8"/>
+    <path fill="none" stroke="#4A3018" stroke-width="1.5" stroke-linecap="round" d="M 26 29 Q 28 28 30 29"/>
+    <path fill="none" stroke="#4A3018" stroke-width="1.5" stroke-linecap="round" d="M 34 29 Q 36 28 38 29"/>
+    <path fill="#A0A0A0" d="M 18 20 C 8 20, 8 4, 26 4 C 28 -2, 36 -2, 38 4 C 56 4, 56 20, 46 20 Z" transform="translate(0, 4)"/>
+    <path fill="url(#g-hat)" d="M 18 20 C 8 20, 8 4, 26 4 C 28 -2, 36 -2, 38 4 C 56 4, 56 20, 46 20 Z"/>
+    <path fill="none" stroke="rgba(0,0,0,0.15)" stroke-width="2" stroke-linecap="round" d="M 24 10 Q 26 15 25 20"/>
+    <path fill="none" stroke="rgba(0,0,0,0.15)" stroke-width="2" stroke-linecap="round" d="M 38 10 Q 36 15 39 20"/>
+    <rect fill="#F5F5F5" x="18" y="20" width="28" height="6" rx="3"/>
+    <path fill="none" stroke="#E0E0E0" stroke-width="1.5" d="M 18 25 L 46 25"/>
+    <path fill="#A66100" d="M 38 56 L 54 34 L 56 36 L 41 60 Z"/>
+    <rect fill="#D4891A" x="50" y="28" width="10" height="13" rx="4" transform="rotate(35 55 34)"/>
+    <path fill="none" stroke="#FFF" stroke-width="1" opacity="0.6" d="M 52 32 L 56 34"/>
+  </symbol>
+
+  <symbol id="icon-star" viewBox="0 0 64 64">
+    <circle fill="#FFE175" cx="14" cy="14" r="3.5" />
+    <polygon fill="#FFE175" points="14,8 15.8,12.2 20,14 15.8,15.8 14,20 12.2,15.8 8,14 12.2,12.2" />
+    <circle fill="#FFB703" cx="52" cy="52" r="3" />
+    <polygon fill="#FFB703" points="52,46 53.2,50.8 58,52 53.2,53.2 52,58 50.8,53.2 46,52 50.8,50.8" />
+    <circle fill="#FFF" cx="48" cy="18" r="1.5" opacity="0.8"/>
+    <path fill="url(#g-star-back)" d="M32 6l7.4 17.5h18.6l-15 11 5.7 18.5-16.7-11.8-16.7 11.8 5.7-18.5-15-11h18.6z" transform="translate(0, 5)"/>
+    <path fill="url(#g-star-front)" d="M32 6l7.4 17.5h18.6l-15 11 5.7 18.5-16.7-11.8-16.7 11.8 5.7-18.5-15-11h18.6z"/>
+    <path fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M32 9 L 38 23 L 53 23"/>
+    <path fill="none" stroke="#FFF2AA" stroke-width="2" d="M32 6 L 32 30"/>
+    <path fill="none" stroke="#FFF2AA" stroke-width="1.5" d="M32 30 L 17 41"/>
+    <path fill="none" stroke="#B86F00" stroke-width="2" d="M32 30 L 47 41"/>
+    <path fill="none" stroke="#B86F00" stroke-width="2" d="M32 30 L 32 52"/>
+    <path fill="none" stroke="#FFF2AA" stroke-width="1.5" d="M32 30 L 13.4 23.5"/>
+    <path fill="none" stroke="#B86F00" stroke-width="1.5" d="M32 30 L 50.6 23.5"/>
+  </symbol>
+</svg>
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <div class="logo-wrap" onclick="showPage('home')">
+    <div class="logo-icon">
+      <svg class="logo-burger-svg" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Bun top -->
+        <ellipse cx="26" cy="14" rx="18" ry="8" fill="#c8922a"/>
+        <ellipse cx="26" cy="12" rx="16" ry="5" fill="#e8b84b"/>
+        <!-- Sesame seeds -->
+        <ellipse cx="20" cy="11" rx="2" ry="1" fill="#c8922a"/>
+        <ellipse cx="30" cy="10" rx="2" ry="1" fill="#c8922a"/>
+        <ellipse cx="25" cy="9" rx="1.5" ry="1" fill="#c8922a"/>
+        <!-- Lettuce -->
+        <path d="M8 22 Q26 18 44 22" stroke="#5a8a3a" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <!-- Cheese -->
+        <rect x="9" y="24" width="34" height="4" rx="1" fill="#f0c040"/>
+        <!-- Patty -->
+        <ellipse cx="26" cy="31" rx="18" ry="5" fill="#6b2e0e"/>
+        <ellipse cx="26" cy="30" rx="16" ry="3" fill="#8b3e1a"/>
+        <!-- Bun bottom -->
+        <ellipse cx="26" cy="39" rx="18" ry="7" fill="#c8922a"/>
+        <!-- Crossed utensils -->
+        <line x1="15" y1="42" x2="25" y2="52" stroke="#e8b84b" stroke-width="1.5"/>
+        <line x1="25" y1="42" x2="15" y2="52" stroke="#e8b84b" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="logo-text-wrap">
+      <span class="logo-top">BURGER</span>
+      <span class="logo-bot">HOUSE · TBILISI</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" class="active" id="nav-home" onclick="showPage('home');return false;">HOME</a></li>
+    <li><a href="#" id="nav-menu" onclick="showPage('menu');return false;">MENU</a></li>
+    <li><a href="#" id="nav-story" onclick="showPage('story');return false;">OUR STORY</a></li>
+  </ul>
+  <a class="nav-ig-btn" href="https://www.instagram.com/burgerhousetbilisi/" target="_blank" rel="noopener" title="Instagram @burgerhousetbilisi">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
+      <defs>
+        <radialGradient id="ig-grad-nav" cx="30%" cy="107%" r="130%">
+          <stop offset="0%" stop-color="#ffd87a"/>
+          <stop offset="25%" stop-color="#f5a623"/>
+          <stop offset="50%" stop-color="#e8522a"/>
+          <stop offset="75%" stop-color="#c8369a"/>
+          <stop offset="100%" stop-color="#6c4dd6"/>
+        </radialGradient>
+      </defs>
+      <rect x="2" y="2" width="20" height="20" rx="6" ry="6" fill="url(#ig-grad-nav)"/>
+      <rect x="2" y="2" width="20" height="20" rx="6" ry="6" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+      <circle cx="12" cy="12" r="4.5" fill="none" stroke="white" stroke-width="1.6"/>
+      <circle cx="17.5" cy="6.5" r="1.1" fill="white"/>
+    </svg>
+    <span>@burgerhousetbilisi</span>
+  </a>
+</nav>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="page-home" class="page active">
+  <section id="hero">
+    <div id="hero-img-wrap">
+      <img id="hero-img" src="burgit.jpg" alt="Burger">
+    </div>
+    <div class="hero-content">
+      <p class="hero-label fade-in">✦ თბილისი, საქართველო · EST. 2018 ✦</p>
+      <h1 class="hero-title fade-in fade-delay-1">BURGER<br><span>HOUSE</span></h1>
+      <p class="hero-subtitle fade-in fade-delay-2">სადაც ყოველი ბურგერი — შედევრია.<br>ნამდვილი ხელოვნება, გამორჩეული გემო.</p>
+      <a href="#" class="btn-gold fade-in fade-delay-3" onclick="showPage('menu');return false;">მენიუს ნახვა</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>SCROLL</span>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature-card fade-in">
+      <div class="feature-icon"><svg class="sticker-large"><use href="#icon-meat" /></svg></div>
+      <h3>პრემიალური ხორცი</h3>
+      <p>ადგილობრივი ფერმის ახალი ხორცი, ყოველ დღე მიწოდებული. არანაირი კომპრომისი ხარისხში.</p>
+    </div>
+    <div class="feature-card fade-in fade-delay-1">
+      <div class="feature-icon"><svg class="sticker-large"><use href="#icon-cook" /></svg></div>
+      <h3>ოსტატი მზარეულები</h3>
+      <p>ჩვენი გუნდი იყენებს საუკეთესო ტექნიკებს; ყოველი ბურგერი — სიყვარულით მომზადებული.</p>
+    </div>
+    <div class="feature-card fade-in fade-delay-2">
+      <div class="feature-icon"><svg class="sticker-large"><use href="#icon-star" /></svg></div>
+      <h3>უნიკალური რეცეპტები</h3>
+      <p>საკუთარი სოუსები, სპეციალური ნახევრადდახუჭული ფუნთუშები — გემო, რომელიც არ დაივიწყება.</p>
+    </div>
+  </section>
+
+  <section class="testimonial-section">
+    <div class="gold-divider"></div>
+    <blockquote>“ეს არ არის უბრალო ბურგერი — ეს გამოცდილებაა, რომელიც სახლში გაბრუნებს.”</blockquote>
+    <div class="gold-divider"></div>
+    <cite>— TBILISI FOOD GUIDE, 2024</cite>
+  </section>
+</div>
+
+<!-- ===== MENU PAGE ===== -->
+<div id="page-menu" class="page">
+  <div class="page-hero">
+    <h1 class="page-hero-title">ჩვენი <span>მენიუ</span></h1>
+  </div>
+  <section class="menu-section">
+
+    <!-- BURGERS -->
+    <div class="menu-category">
+      <p class="menu-cat-title">✦ SIGNATURE BURGERS</p>
+      <h2 class="menu-cat-heading">ბურგერები</h2>
+      <div class="menu-grid" id="burger-grid"></div>
+    </div>
+
+    <!-- STARTERS -->
+    <div class="menu-category">
+      <p class="menu-cat-title">✦ STARTERS &amp; SOUPS</p>
+      <h2 class="menu-cat-heading">სტარტერები</h2>
+      <div class="menu-grid" id="starter-grid"></div>
+    </div>
+
+    <!-- RICE -->
+    <div class="menu-category">
+      <p class="menu-cat-title">✦ RICE &amp; MAINS</p>
+      <h2 class="menu-cat-heading">მთავარი კერძები</h2>
+      <div class="menu-grid" id="mains-grid"></div>
+    </div>
+
+    <!-- DRINKS -->
+    <div class="menu-category">
+      <p class="menu-cat-title">✦ BEVERAGES</p>
+      <h2 class="menu-cat-heading">სასმელები</h2>
+      <div class="drinks-grid" id="drinks-grid"></div>
+    </div>
+
+  </section>
+</div>
+
+<!-- ===== OUR STORY PAGE ===== -->
+<div id="page-story" class="page">
+  <div class="page-hero">
+    <h1 class="page-hero-title">ჩვენი <span>ისტორია</span></h1>
+  </div>
+  <section class="story-section">
+
+    <div class="story-grid">
+      <div>
+        <p class="story-label">✦ OUR BEGINNING</p>
+        <h2 class="story-heading">სტუმართმოყვარეობა<br>და <span>ვნება</span></h2>
+        <p class="story-text">Burger House იწყება ერთი მარტივი, მაგრამ ძლიერი იდეით: ყოველ კუდ ბურგერს, ყოველ პატარა დეტალს — ჩვენ სიყვარულით ვუდგებით. 2018 წელს, თბილისის გულში, ჩვენ გავხსენით ჩვენი პირველი კარი.</p>
+        <p class="story-text">წლების განმავლობაში, ჩვენ შევქმენით ოჯახი — სტუმართა ოჯახი, რომელიც ყოველ ჯერში ბრუნდება. ეს სიყვარული ჩვენი ყველაზე ძვირფასი ინგრედიენტია.</p>
+      </div>
+      <div class="story-visual">
+        <div class="story-visual-inner">
+          <div style="font-size:90px">🍔</div>
+          <p>EST. 2018 · TBILISI</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-grid reverse">
+      <div>
+        <p class="story-label">✦ OUR PHILOSOPHY</p>
+        <h2 class="story-heading">ხარისხი<br>ყველა <span>დონეზე</span></h2>
+        <p class="story-text">ჩვენ ვირჩევთ მხოლოდ ადგილობრივ, სეზონურ ინგრედიენტებს. ყოველი ბურგერი, ყოველი სოუსი, ყოველი ფუნთუშა — ჩვენი სამზარეულოდან, სიახლით.</p>
+        <p class="story-text">Burger House ტრილიონი — ეს ჩვენი სიამაყეა. პატარა, მყუდრო, მაგრამ ამბიციური ადგილი, სადაც ყოველი ვიზიტი — ახალი გამოცდილებაა.</p>
+      </div>
+      <div class="story-visual">
+        <div class="story-visual-inner">
+          <div style="font-size:90px">🌟</div>
+          <p>PREMIUM QUALITY</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="values-grid">
+      <div class="value-item">
+        <div class="value-num">01</div>
+        <div class="value-title">FRESHNESS</div>
+        <p class="value-text">ყოველ დღე ახალი ინგრედიენტები, პირდაპირ სამზარეულოში.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-num">02</div>
+        <div class="value-title">CRAFT</div>
+        <p class="value-text">ოსტატი მზარეულები, რომლებიც ვნებით ამზადებენ ყოველ კერძს.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-num">03</div>
+        <div class="value-title">COMMUNITY</div>
+        <p class="value-text">Burger House — ადგილი, სადაც ოჯახი იკრიბება.</p>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo-text">BURGER <span>HOUSE</span></div>
+      <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:4px;color:var(--gold);opacity:.6;margin-bottom:18px;">TBILISI · GEORGIA</div>
+      <p class="footer-desc">ლუქსური ბურგერების სახლი, სადაც ყოველი ვიზიტი — გამოუვიწყარი გამოცდილებაა.</p>
+      <div class="footer-social">
+        <a class="social-btn-ig" href="https://www.instagram.com/burgerhousetbilisi/" target="_blank" rel="noopener" title="Instagram @burgerhousetbilisi">
+          <span class="ig-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24">
+              <defs>
+                <radialGradient id="ig-grad" cx="30%" cy="107%" r="130%">
+                  <stop offset="0%" stop-color="#ffd87a"/>
+                  <stop offset="25%" stop-color="#f5a623"/>
+                  <stop offset="50%" stop-color="#e8522a"/>
+                  <stop offset="75%" stop-color="#c8369a"/>
+                  <stop offset="100%" stop-color="#6c4dd6"/>
+                </radialGradient>
+              </defs>
+              <rect x="2" y="2" width="20" height="20" rx="6" ry="6" fill="url(#ig-grad)"/>
+              <rect x="2" y="2" width="20" height="20" rx="6" ry="6" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+              <circle cx="12" cy="12" r="4.5" fill="none" stroke="white" stroke-width="1.6"/>
+              <circle cx="17.5" cy="6.5" r="1.1" fill="white"/>
+            </svg>
+          </span>
+          <span class="ig-label">@burgerhousetbilisi</span>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>ნავიგაცია</h4>
+      <ul>
+        <li onclick="showPage('home')">მთავარი</li>
+        <li onclick="showPage('menu')">მენიუ</li>
+        <li onclick="showPage('story')">ჩვენი ისტორია</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>კონტაქტი</h4>
+      <ul>
+        <li>📍 შოთა რუსთაველის გამზირი 17, თბილისი</li>
+        <li>📞 555 46 74 44</li>
+        <li>🕥 ახლა ღიაა · იხურება 22:30-ზე</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>სამუშაო საათები</h4>
+      <div class="hours-item"><span>ყოველ დღე</span><span>— 22:30</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2024 Burger House Tbilisi. ყველა უფლება დაცულია.</span>
+    <span class="footer-tagline">"გემო რომელსაც ვერ დაივიწყებ"</span>
+  </div>
+</footer>
+
+<script>
+// ===== 3D EMOJI RENDERER =====
+function get3DEmoji(icon) {
+  let hex;
+  if (icon === '👨‍🍳') {
+    hex = '1f468-200d-1f373';
+  } else {
+    let r = [], c = 0, p = 0, i = 0;
+    while (i < icon.length) {
+      c = icon.charCodeAt(i++);
+      if (p) {
+        r.push((0x10000 + ((p - 0xD800) << 10) + (c - 0xDC00)).toString(16));
+        p = 0;
+      } else if (0xD800 <= c && c <= 0xDBFF) {
+        p = c;
+      } else {
+        r.push(c.toString(16));
+      }
+    }
+    hex = r.join('-').replace(/-fe0f/g, '');
+  }
+  return `<img src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@14.0.0/img/apple/64/${hex}.png" style="width: 1.25em; height: 1.25em; vertical-align: middle; transform: translateY(-5%); filter: drop-shadow(0px 8px 16px rgba(200,146,42,0.25));" alt="${icon}" loading="lazy">`;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Only convert non-SVG feature icons in case other dynamic emojis are added
+    document.querySelectorAll('.feature-icon').forEach(el => {
+        let text = el.innerText.trim();
+        // Skip if there's no normal text (since it's an SVG now)
+        if (text && text.length > 0 && text.length <= 4 && !el.querySelector('svg')) {
+           el.innerHTML = get3DEmoji(text);
+        }
+    });
+
+    document.querySelectorAll('.story-visual-inner div:first-child').forEach(el => {
+        let text = el.innerText.trim();
+        if (text && text.length > 0 && text.length <= 4) el.innerHTML = get3DEmoji(text);
+    });
+});
+
+// ===== PAGE NAVIGATION =====
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.getElementById('nav-'+id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='menu') buildMenu();
+}
+
+// ===== MENU DATA =====
+const burgers=[
+  {name:'მინი ბურგერი',desc:'კარტოფილი ფრი, კოულსლოუს სალათი',price:'25',icon:'🍔'},
+  {name:'ვიგი ბურგერი',desc:'კარტოფილი ფრი, კოულსლოუს სალათი',price:'25',icon:'🍔'},
+  {name:'ქათმის ბურგერი',desc:'ტერიაკის სოუსი, ფრენჩი, კოულსლოუს სალათი',price:'30',icon:'🐔'},
+  {name:'კურდღლის ბურგერი',desc:'პრემიალური კურდღლის ხორცი',price:'30',icon:'🐇'},
+  {name:'ჩიზბურგერი',desc:'კარტოფილი ფრი, კოულსლოუს სალათი',price:'30',icon:'🧀'},
+  {name:'ბურგერი კვერცხით და ბეკონით',desc:'კარტოფილი ფრი, კოულსლოუს სალათი',price:'35',icon:'🥚'},
+  {name:'ღორის მუცელი',desc:'გამომცხვარი ღორის ხორცი, ორთქლზე მომზადებული ფუნთუშა, კარტოფილი ფრი, კიმჩი',price:'35',icon:'🥩'},
+  {name:'კრევეტების ბურგერი',desc:'კარტოფილი ფრი, კოულსლოუს სალათი',price:'35',icon:'🦐'},
+  {name:'B.H.T. ბურგერი',desc:'ორმაგი ყველი, ორმაგი ბეკონი, კარტოფილი ფრი, კოულსლოუს სალათი',price:'40',icon:'👑'},
+  {name:'იხვის ბურგერი',desc:'კარტოფილი ფრი, კოულსლოუს სალათი',price:'30',icon:'🦆'},
+  {name:'ცხვრის ბურგერი',desc:'კარტოფილი ფრი, კოულსლოუს სალათი',price:'35',icon:'🐑'},
+];
+const starters=[
+  {name:'ჰუმუსი',desc:'პიტა და ბოსტნეულის ჩხირები',price:'20',icon:'🫘'},
+  {name:'ქათმის სუპი',desc:'ნუდიებით, სოკოთი და კვერცხით',price:'20',icon:'🍜'},
+  {name:'სეზონური სალათი',desc:'სეზონური ბოსტნეული',price:'20',icon:'🥗'},
+  {name:'ბერძნული სალათი',desc:'ტომატი, კიტრი, ზეთისხილი, ფეტა',price:'25',icon:'🫒'},
+  {name:'ქათმის სალათი',desc:'გრილზე შემწვარი ქათამი, მწვანილი',price:'25',icon:'🥙'},
+  {name:'ქათმის ნაგეტები',desc:'კარტოფილი ფრი, ლურჯი ყველის სოუსი',price:'25',icon:'🍗'},
+];
+const mains=[
+  {name:'შემწვარი ბრინჯი — ბოსტნეული',desc:'სეზონური ბოსტნეული ბრინჯით',price:'20',icon:'🌾'},
+  {name:'შემწვარი ბრინჯი — ქათამი',desc:'გრილზე ქათამი ბრინჯით',price:'25',icon:'🍳'},
+  {name:'შემწვარი ბრინჯი — ზღვის პროდუქტები',desc:'კრევეტი, კალმარი, ბრინჯი',price:'30',icon:'🦞'},
+];
+const drinks=[
+  {name:'ბანანის მილქშეიკი',price:'15'},
+  {name:'კენკრის მილქშეიკი',price:'15'},
+  {name:'ესპრესო',price:'5 / 10'},
+  {name:'ამერიკანო',price:'5'},
+  {name:'კაპუჩინო',price:'8'},
+  {name:'კოკა-კოლა',price:'4'},
+  {name:'ბორჯომი',price:'4'},
+  {name:'ბაკურიანის წყალი',price:'4'},
+  {name:'ლუდი',price:'10'},
+  {name:'ღვინო',price:'15'},
+  {name:'ჯინ-ტონიკი',price:'20'},
+  {name:'ჩაი',price:'—'},
+];
+
+let menuBuilt=false;
+function buildMenu(){
+  if(menuBuilt) return;
+  menuBuilt=true;
+  
+  function createCard(item){
+    const d=document.createElement('div');
+    d.className='menu-card';
+    d.innerHTML=`<span class="card-emoji">${get3DEmoji(item.icon)}</span><div class="card-name">${item.name}</div><div class="card-desc">${item.desc}</div><div class="card-price">${item.price}</div>`;
+    d.addEventListener('mousemove',e=>{
+      const r=d.getBoundingClientRect();
+      const x=e.clientX-r.left,y=e.clientY-r.top;
+      const cx=r.width/2,cy=r.height/2;
+      const rx=(y-cy)/10,ry=-(x-cx)/10;
+      d.style.transform=`perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.03)`;
+    });
+    d.addEventListener('mouseleave',()=>{d.style.transform='';});
+    return d;
+  }
+
+  burgers.forEach(b=>document.getElementById('burger-grid').appendChild(createCard(b)));
+  starters.forEach(s=>document.getElementById('starter-grid').appendChild(createCard(s)));
+  mains.forEach(m=>document.getElementById('mains-grid').appendChild(createCard(m)));
+
+  drinks.forEach(d=>{
+    const el=document.createElement('div');
+    el.className='drink-card';
+    el.innerHTML=`<span class="drink-name">${d.name}</span><span class="drink-price">₾${d.price}</span>`;
+    document.getElementById('drinks-grid').appendChild(el);
+  });
+}
+
+// ===== PARALLAX SCROLL FOR HERO IMAGE =====
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  const heroWrap = document.getElementById('hero-img-wrap');
+  if (heroWrap) {
+    heroWrap.style.transform = `translateY(${scrollY * 0.4}px) rotate(${scrollY * 0.08}deg)`;
+  }
+});
+</script>
+</body>
+</html>
